@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CVC Vowel Drop Assessment</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 18px;
+  font-family: Arial, sans-serif;
+  background: #eef7ff;
+  color: #111;
+  text-align: center;
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 44px;
+  margin: 10px 0 0;
+}
+
+.subtitle {
+  font-size: 22px;
+  margin: 8px 0 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+.student-panel {
+  background: white;
+  border: 4px solid #222;
+  border-radius: 22px;
+  padding: 24px;
+  max-width: 480px;
+  margin: 25px auto;
+}
+
+.student-panel label {
+  display: block;
+  font-size: 26px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.student-panel input {
+  font-size: 34px;
+  width: 180px;
+  text-align: center;
+  border: 3px solid #222;
+  border-radius: 14px;
+  padding: 10px;
+}
+
+button {
+  font-size: 22px;
+  font-weight: bold;
+  padding: 12px 22px;
+  margin: 8px;
+  border: 3px solid #222;
+  border-radius: 14px;
+  background: white;
+  cursor: pointer;
+}
+
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  max-width: 1050px;
+  margin: 0 auto 10px;
+}
+
+.page-title {
+  font-size: 30px;
+  font-weight: bold;
+  background: white;
+  border: 3px solid #222;
+  border-radius: 14px;
+  padding: 10px 18px;
+}
+
+.reset-btn {
+  background: #fff1f1;
+}
+
+.page-tabs {
+  max-width: 1050px;
+  margin: 5px auto 14px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.page-tab.active {
+  background: #222;
+  color: white;
+}
+
+.vowel-bank {
+  margin: 16px auto;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.vowel-bank-title {
+  font-size: 20px;
+  font-weight: bold;
+  width: 100%;
+  margin-bottom: -4px;
+}
+
+.vowel-stack {
+  position: relative;
+  font-size: 44px;
+  font-weight: bold;
+  width: 86px;
+  height: 74px;
+  background: white;
+  border: 4px solid #222;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.vowel-stack.selected {
+  background: #222;
+  color: white;
+}
+
+.vowel-stack span {
+  position: absolute;
+  right: 8px;
+  bottom: 3px;
+  font-size: 18px;
+}
+
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.card {
+  background: white;
+  border: 4px solid #222;
+  border-radius: 22px;
+  min-height: 205px;
+  padding: 14px;
+}
+
+.picture {
+  font-size: 62px;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.word {
+  font-size: 44px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.drop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 4px dashed #333;
+  border-radius: 14px;
+  background: #fff5b8;
+  vertical-align: middle;
+  margin: 0 3px;
+  touch-action: manipulation;
+}
+
+.drop.filled {
+  border-style: solid;
+  background: #ffffff;
+}
+
+.drop.correct {
+  background: #bdf5bd;
+  border: 4px solid #108510;
+}
+
+.drop.wrong {
+  background: #ffbaba;
+  border: 4px solid #c00000;
+}
+
+.placed-vowel {
+  font-size: 44px;
+  font-weight: bold;
+}
+
+.tracking-line {
+  margin-top: 10px;
+  font-size: 17px;
+  font-weight: bold;
+  line-height: 1.35;
+}
+
+.tracking-line span {
+  display: inline-block;
+  margin: 2px 4px;
+  padding: 4px 7px;
+  border: 2px solid #222;
+  border-radius: 8px;
+  background: #f7f7f7;
+}
+
+.message {
+  font-size: 26px;
+  font-weight: bold;
+  min-height: 38px;
+  margin-top: 12px;
+}
+
+.small-message {
+  font-size: 18px;
+  font-weight: bold;
+  min-height: 24px;
+  color: #c00000;
+}
+
+@media (max-width: 900px) {
+  .activity-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .top-row {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 10px;
+  }
+
+  h1 {
+    font-size: 34px;
+  }
+
+  .subtitle {
+    font-size: 18px;
+  }
+
+  .activity-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .card {
+    min-height: 155px;
+    padding: 8px;
+    border-radius: 16px;
+  }
+
+  .picture {
+    font-size: 42px;
+    margin-bottom: 6px;
+  }
+
+  .word {
+    font-size: 34px;
+    letter-spacing: 1px;
+  }
+
+  .drop {
+    width: 48px;
+    height: 48px;
+  }
+
+  .vowel-bank {
+    margin: 12px auto;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  #topVowelBank {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 6px 8px;
+    background: #eef7ff;
+    border-bottom: 3px solid #222;
+    z-index: 1000;
+  }
+
+  #bottomVowelBank {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 6px 8px;
+    background: #eef7ff;
+    border-top: 3px solid #222;
+    z-index: 1000;
+  }
+
+  #gamePanel {
+    padding-top: 95px;
+    padding-bottom: 105px;
+  }
+
+  .vowel-stack {
+    width: 62px;
+    height: 60px;
+    font-size: 34px;
+  }
+
+  button {
+    font-size: 18px;
+    padding: 10px 14px;
+    margin: 5px;
+  }
+
+  .page-title {
+    font-size: 22px;
+  }
+
+  .message {
+    font-size: 20px;
+  }
+
+  .tracking-line {
+    font-size: 13px;
+    margin-top: 6px;
+  }
+
+  .tracking-line span {
+    padding: 3px 5px;
+    margin: 1px;
+  }
+}
+
+#topVowelBank {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 8px 10px;
+  background: #eef7ff;
+  border-bottom: 4px solid #222;
+  z-index: 1000;
+}
+
+#bottomVowelBank {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 8px 10px;
+  background: #eef7ff;
+  border-top: 4px solid #222;
+  z-index: 1000;
+}
+
+#gamePanel {
+  padding-top: 110px;
+  padding-bottom: 120px;
+}
+
+
+.drag-ghost {
+  position: fixed;
+  width: 70px;
+  height: 62px;
+  border: 4px solid #222;
+  border-radius: 16px;
+  background: white;
+  font-size: 38px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 3000;
+}
+
+.drop.drag-over {
+  background: #dff0ff;
+  border-style: solid;
+}
+</style>
+</head>
+
+<body>
+
+<main class="app">
+
+  <header>
+    <h1>CVC Vowel Drop</h1>
+    <p class="subtitle">Drag a vowel to the blank, or tap a vowel and then tap the blank.</p>
+  </header>
+
+  <section id="studentPanel" class="student-panel">
+    <label for="studentId">Student ID Number</label>
+    <input id="studentId" type="text" inputmode="numeric" maxlength="4" placeholder="4 digits">
+    <button id="startBtn" type="button">Start</button>
+    <p id="idMessage" class="small-message"></p>
+  </section>
+
+  <section id="gamePanel" class="hidden">
+
+    <div class="top-row">
+      <div id="pageTitle" class="page-title">Page 1 of 4</div>
+      <button id="resetBtn" class="reset-btn" type="button">Reset for New Student</button>
+    </div>
+
+    <div class="page-tabs">
+      <button type="button" class="page-tab" data-page="0">Page 1</button>
+      <button type="button" class="page-tab" data-page="1">Page 2</button>
+      <button type="button" class="page-tab" data-page="2">Page 3</button>
+      <button type="button" class="page-tab" data-page="3">Page 4</button>
+    </div>
+
+    <section id="topVowelBank" class="vowel-bank" aria-label="Top vowel bank"></section>
+
+    <div id="activity" class="activity-grid"></div>
+
+    <section id="bottomVowelBank" class="vowel-bank" aria-label="Bottom vowel bank"></section>
+
+    <div class="buttons">
+      <button id="backBtn" type="button">Back</button>
+      <button id="checkBtn" type="button">Check Page</button>
+      <button id="nextBtn" type="button">Next</button>
+      <button id="submitBtn" type="button">Submit Assessment</button>
+    </div>
+
+    <div id="message" class="message"></div>
+  </section>
+
+  <form id="netlifyForm"
+        name="cvc-assessment"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        hidden>
+    <input type="hidden" name="form-name" value="cvc-assessment">
+    <input name="bot-field">
+    <input name="student_id">
+    <input name="score">
+    <input name="total">
+    <input name="percent">
+    <input name="seconds_taken">
+    <input name="started_at">
+    <input name="submitted_at">
+    <input name="questions_attempted">
+    <input name="first_try_correct">
+    <input name="total_attempts">
+    <input name="total_self_corrections">
+    <input name="submission_type">
+    <input name="override_used">
+    <input name="unattempted_count">
+    <input name="results_json">
+
+    <input name="dog_final_answer">
+    <input name="dog_first_checked_answer">
+    <input name="dog_attempt_count">
+    <input name="dog_attempt_index">
+    <input name="dog_attempt_history">
+    <input name="dog_correct_after_attempt">
+    <input name="dog_self_correction_count">
+    <input name="dog_self_correction_index">
+    <input name="dog_self_correction_history">
+    <input name="dog_correct">
+    <input name="cat_final_answer">
+    <input name="cat_first_checked_answer">
+    <input name="cat_attempt_count">
+    <input name="cat_attempt_index">
+    <input name="cat_attempt_history">
+    <input name="cat_correct_after_attempt">
+    <input name="cat_self_correction_count">
+    <input name="cat_self_correction_index">
+    <input name="cat_self_correction_history">
+    <input name="cat_correct">
+    <input name="pig_final_answer">
+    <input name="pig_first_checked_answer">
+    <input name="pig_attempt_count">
+    <input name="pig_attempt_index">
+    <input name="pig_attempt_history">
+    <input name="pig_correct_after_attempt">
+    <input name="pig_self_correction_count">
+    <input name="pig_self_correction_index">
+    <input name="pig_self_correction_history">
+    <input name="pig_correct">
+    <input name="sun_final_answer">
+    <input name="sun_first_checked_answer">
+    <input name="sun_attempt_count">
+    <input name="sun_attempt_index">
+    <input name="sun_attempt_history">
+    <input name="sun_correct_after_attempt">
+    <input name="sun_self_correction_count">
+    <input name="sun_self_correction_index">
+    <input name="sun_self_correction_history">
+    <input name="sun_correct">
+    <input name="fox_final_answer">
+    <input name="fox_first_checked_answer">
+    <input name="fox_attempt_count">
+    <input name="fox_attempt_index">
+    <input name="fox_attempt_history">
+    <input name="fox_correct_after_attempt">
+    <input name="fox_self_correction_count">
+    <input name="fox_self_correction_index">
+    <input name="fox_self_correction_history">
+    <input name="fox_correct">
+    <input name="bed_final_answer">
+    <input name="bed_first_checked_answer">
+    <input name="bed_attempt_count">
+    <input name="bed_attempt_index">
+    <input name="bed_attempt_history">
+    <input name="bed_correct_after_attempt">
+    <input name="bed_self_correction_count">
+    <input name="bed_self_correction_index">
+    <input name="bed_self_correction_history">
+    <input name="bed_correct">
+    <input name="cap_final_answer">
+    <input name="cap_first_checked_answer">
+    <input name="cap_attempt_count">
+    <input name="cap_attempt_index">
+    <input name="cap_attempt_history">
+    <input name="cap_correct_after_attempt">
+    <input name="cap_self_correction_count">
+    <input name="cap_self_correction_index">
+    <input name="cap_self_correction_history">
+    <input name="cap_correct">
+    <input name="cup_final_answer">
+    <input name="cup_first_checked_answer">
+    <input name="cup_attempt_count">
+    <input name="cup_attempt_index">
+    <input name="cup_attempt_history">
+    <input name="cup_correct_after_attempt">
+    <input name="cup_self_correction_count">
+    <input name="cup_self_correction_index">
+    <input name="cup_self_correction_history">
+    <input name="cup_correct">
+    <input name="map_final_answer">
+    <input name="map_first_checked_answer">
+    <input name="map_attempt_count">
+    <input name="map_attempt_index">
+    <input name="map_attempt_history">
+    <input name="map_correct_after_attempt">
+    <input name="map_self_correction_count">
+    <input name="map_self_correction_index">
+    <input name="map_self_correction_history">
+    <input name="map_correct">
+    <input name="van_final_answer">
+    <input name="van_first_checked_answer">
+    <input name="van_attempt_count">
+    <input name="van_attempt_index">
+    <input name="van_attempt_history">
+    <input name="van_correct_after_attempt">
+    <input name="van_self_correction_count">
+    <input name="van_self_correction_index">
+    <input name="van_self_correction_history">
+    <input name="van_correct">
+    <input name="pen_final_answer">
+    <input name="pen_first_checked_answer">
+    <input name="pen_attempt_count">
+    <input name="pen_attempt_index">
+    <input name="pen_attempt_history">
+    <input name="pen_correct_after_attempt">
+    <input name="pen_self_correction_count">
+    <input name="pen_self_correction_index">
+    <input name="pen_self_correction_history">
+    <input name="pen_correct">
+    <input name="hen_final_answer">
+    <input name="hen_first_checked_answer">
+    <input name="hen_attempt_count">
+    <input name="hen_attempt_index">
+    <input name="hen_attempt_history">
+    <input name="hen_correct_after_attempt">
+    <input name="hen_self_correction_count">
+    <input name="hen_self_correction_index">
+    <input name="hen_self_correction_history">
+    <input name="hen_correct">
+    <input name="log_final_answer">
+    <input name="log_first_checked_answer">
+    <input name="log_attempt_count">
+    <input name="log_attempt_index">
+    <input name="log_attempt_history">
+    <input name="log_correct_after_attempt">
+    <input name="log_self_correction_count">
+    <input name="log_self_correction_index">
+    <input name="log_self_correction_history">
+    <input name="log_correct">
+    <input name="jam_final_answer">
+    <input name="jam_first_checked_answer">
+    <input name="jam_attempt_count">
+    <input name="jam_attempt_index">
+    <input name="jam_attempt_history">
+    <input name="jam_correct_after_attempt">
+    <input name="jam_self_correction_count">
+    <input name="jam_self_correction_index">
+    <input name="jam_self_correction_history">
+    <input name="jam_correct">
+    <input name="hat_final_answer">
+    <input name="hat_first_checked_answer">
+    <input name="hat_attempt_count">
+    <input name="hat_attempt_index">
+    <input name="hat_attempt_history">
+    <input name="hat_correct_after_attempt">
+    <input name="hat_self_correction_count">
+    <input name="hat_self_correction_index">
+    <input name="hat_self_correction_history">
+    <input name="hat_correct">
+    <input name="bat_final_answer">
+    <input name="bat_first_checked_answer">
+    <input name="bat_attempt_count">
+    <input name="bat_attempt_index">
+    <input name="bat_attempt_history">
+    <input name="bat_correct_after_attempt">
+    <input name="bat_self_correction_count">
+    <input name="bat_self_correction_index">
+    <input name="bat_self_correction_history">
+    <input name="bat_correct">
+    <input name="rat_final_answer">
+    <input name="rat_first_checked_answer">
+    <input name="rat_attempt_count">
+    <input name="rat_attempt_index">
+    <input name="rat_attempt_history">
+    <input name="rat_correct_after_attempt">
+    <input name="rat_self_correction_count">
+    <input name="rat_self_correction_index">
+    <input name="rat_self_correction_history">
+    <input name="rat_correct">
+    <input name="bus_final_answer">
+    <input name="bus_first_checked_answer">
+    <input name="bus_attempt_count">
+    <input name="bus_attempt_index">
+    <input name="bus_attempt_history">
+    <input name="bus_correct_after_attempt">
+    <input name="bus_self_correction_count">
+    <input name="bus_self_correction_index">
+    <input name="bus_self_correction_history">
+    <input name="bus_correct">
+    <input name="bug_final_answer">
+    <input name="bug_first_checked_answer">
+    <input name="bug_attempt_count">
+    <input name="bug_attempt_index">
+    <input name="bug_attempt_history">
+    <input name="bug_correct_after_attempt">
+    <input name="bug_self_correction_count">
+    <input name="bug_self_correction_index">
+    <input name="bug_self_correction_history">
+    <input name="bug_correct">
+    <input name="leg_final_answer">
+    <input name="leg_first_checked_answer">
+    <input name="leg_attempt_count">
+    <input name="leg_attempt_index">
+    <input name="leg_attempt_history">
+    <input name="leg_correct_after_attempt">
+    <input name="leg_self_correction_count">
+    <input name="leg_self_correction_index">
+    <input name="leg_self_correction_history">
+    <input name="leg_correct">
+    <input name="man_final_answer">
+    <input name="man_first_checked_answer">
+    <input name="man_attempt_count">
+    <input name="man_attempt_index">
+    <input name="man_attempt_history">
+    <input name="man_correct_after_attempt">
+    <input name="man_self_correction_count">
+    <input name="man_self_correction_index">
+    <input name="man_self_correction_history">
+    <input name="man_correct">
+    <input name="pin_final_answer">
+    <input name="pin_first_checked_answer">
+    <input name="pin_attempt_count">
+    <input name="pin_attempt_index">
+    <input name="pin_attempt_history">
+    <input name="pin_correct_after_attempt">
+    <input name="pin_self_correction_count">
+    <input name="pin_self_correction_index">
+    <input name="pin_self_correction_history">
+    <input name="pin_correct">
+    <input name="can_final_answer">
+    <input name="can_first_checked_answer">
+    <input name="can_attempt_count">
+    <input name="can_attempt_index">
+    <input name="can_attempt_history">
+    <input name="can_correct_after_attempt">
+    <input name="can_self_correction_count">
+    <input name="can_self_correction_index">
+    <input name="can_self_correction_history">
+    <input name="can_correct">
+    <input name="cut_final_answer">
+    <input name="cut_first_checked_answer">
+    <input name="cut_attempt_count">
+    <input name="cut_attempt_index">
+    <input name="cut_attempt_history">
+    <input name="cut_correct_after_attempt">
+    <input name="cut_self_correction_count">
+    <input name="cut_self_correction_index">
+    <input name="cut_self_correction_history">
+    <input name="cut_correct">
+    <input name="pot_final_answer">
+    <input name="pot_first_checked_answer">
+    <input name="pot_attempt_count">
+    <input name="pot_attempt_index">
+    <input name="pot_attempt_history">
+    <input name="pot_correct_after_attempt">
+    <input name="pot_self_correction_count">
+    <input name="pot_self_correction_index">
+    <input name="pot_self_correction_history">
+    <input name="pot_correct">
+    <input name="hot_final_answer">
+    <input name="hot_first_checked_answer">
+    <input name="hot_attempt_count">
+    <input name="hot_attempt_index">
+    <input name="hot_attempt_history">
+    <input name="hot_correct_after_attempt">
+    <input name="hot_self_correction_count">
+    <input name="hot_self_correction_index">
+    <input name="hot_self_correction_history">
+    <input name="hot_correct">
+    <input name="sad_final_answer">
+    <input name="sad_first_checked_answer">
+    <input name="sad_attempt_count">
+    <input name="sad_attempt_index">
+    <input name="sad_attempt_history">
+    <input name="sad_correct_after_attempt">
+    <input name="sad_self_correction_count">
+    <input name="sad_self_correction_index">
+    <input name="sad_self_correction_history">
+    <input name="sad_correct">
+    <input name="run_final_answer">
+    <input name="run_first_checked_answer">
+    <input name="run_attempt_count">
+    <input name="run_attempt_index">
+    <input name="run_attempt_history">
+    <input name="run_correct_after_attempt">
+    <input name="run_self_correction_count">
+    <input name="run_self_correction_index">
+    <input name="run_self_correction_history">
+    <input name="run_correct">
+    <input name="mop_final_answer">
+    <input name="mop_first_checked_answer">
+    <input name="mop_attempt_count">
+    <input name="mop_attempt_index">
+    <input name="mop_attempt_history">
+    <input name="mop_correct_after_attempt">
+    <input name="mop_self_correction_count">
+    <input name="mop_self_correction_index">
+    <input name="mop_self_correction_history">
+    <input name="mop_correct">
+    <input name="bag_final_answer">
+    <input name="bag_first_checked_answer">
+    <input name="bag_attempt_count">
+    <input name="bag_attempt_index">
+    <input name="bag_attempt_history">
+    <input name="bag_correct_after_attempt">
+    <input name="bag_self_correction_count">
+    <input name="bag_self_correction_index">
+    <input name="bag_self_correction_history">
+    <input name="bag_correct">
+    <input name="sew_final_answer">
+    <input name="sew_first_checked_answer">
+    <input name="sew_attempt_count">
+    <input name="sew_attempt_index">
+    <input name="sew_attempt_history">
+    <input name="sew_correct_after_attempt">
+    <input name="sew_self_correction_count">
+    <input name="sew_self_correction_index">
+    <input name="sew_self_correction_history">
+    <input name="sew_correct">
+    <input name="rag_final_answer">
+    <input name="rag_first_checked_answer">
+    <input name="rag_attempt_count">
+    <input name="rag_attempt_index">
+    <input name="rag_attempt_history">
+    <input name="rag_correct_after_attempt">
+    <input name="rag_self_correction_count">
+    <input name="rag_self_correction_index">
+    <input name="rag_self_correction_history">
+    <input name="rag_correct">
+  </form>
+
+</main>
+
+<script>
+let currentPage = 0;
+let draggedVowel = "";
+let studentId = "";
+let submitted = false;
+let startTime = null;
+
+const pages = [
+  [
+    { pic: "🐶", first: "d", vowel: "o", last: "g", word: "dog" },
+    { pic: "🐱", first: "c", vowel: "a", last: "t", word: "cat" },
+    { pic: "🐷", first: "p", vowel: "i", last: "g", word: "pig" },
+    { pic: "☀️", first: "s", vowel: "u", last: "n", word: "sun" },
+    { pic: "🦊", first: "f", vowel: "o", last: "x", word: "fox" },
+    { pic: "🛏️", first: "b", vowel: "e", last: "d", word: "bed" },
+    { pic: "🧢", first: "c", vowel: "a", last: "p", word: "cap" },
+    { pic: "🥤", first: "c", vowel: "u", last: "p", word: "cup" }
+  ],
+  [
+    { pic: "🗺️", first: "m", vowel: "a", last: "p", word: "map" },
+    { pic: "🚐", first: "v", vowel: "a", last: "n", word: "van" },
+    { pic: "🖊️", first: "p", vowel: "e", last: "n", word: "pen" },
+    { pic: "🐔", first: "h", vowel: "e", last: "n", word: "hen" },
+    { pic: "🪵", first: "l", vowel: "o", last: "g", word: "log" },
+    { pic: "🍯", first: "j", vowel: "a", last: "m", word: "jam" },
+    { pic: "🎩", first: "h", vowel: "a", last: "t", word: "hat" },
+    { pic: "🦇", first: "b", vowel: "a", last: "t", word: "bat" }
+  ],
+  [
+    { pic: "🐀", first: "r", vowel: "a", last: "t", word: "rat" },
+    { pic: "🚌", first: "b", vowel: "u", last: "s", word: "bus" },
+    { pic: "🪲", first: "b", vowel: "u", last: "g", word: "bug" },
+    { pic: "🦵", first: "l", vowel: "e", last: "g", word: "leg" },
+    { pic: "🧑", first: "m", vowel: "a", last: "n", word: "man" },
+    { pic: "📌", first: "p", vowel: "i", last: "n", word: "pin" },
+    { pic: "🥫", first: "c", vowel: "a", last: "n", word: "can" },
+    { pic: "✂️", first: "c", vowel: "u", last: "t", word: "cut" }
+  ],
+  [
+    { pic: "🍲", first: "p", vowel: "o", last: "t", word: "pot" },
+    { pic: "🔥", first: "h", vowel: "o", last: "t", word: "hot" },
+    { pic: "😢", first: "s", vowel: "a", last: "d", word: "sad" },
+    { pic: "🏃", first: "r", vowel: "u", last: "n", word: "run" },
+    { pic: "🧹", first: "m", vowel: "o", last: "p", word: "mop" },
+    { pic: "👜", first: "b", vowel: "a", last: "g", word: "bag" },
+    { pic: "🪡", first: "s", vowel: "e", last: "w", word: "sew" },
+    { pic: "🧽", first: "r", vowel: "a", last: "g", word: "rag" }
+  ]
+];
+const vowels = ["a", "e", "i", "o", "u"];
+
+function answerKey(page, index) {
+  return `cvc_answer_${studentId}_${page}_${index}`;
+}
+
+function checkedKey(page, index) {
+  return `cvc_checked_${studentId}_${page}_${index}`;
+}
+
+function attemptHistoryKey(page, index) {
+  return `cvc_attempt_history_${studentId}_${page}_${index}`;
+}
+
+function firstCheckedKey(page, index) {
+  return `cvc_first_checked_${studentId}_${page}_${index}`;
+}
+
+function correctAfterKey(page, index) {
+  return `cvc_correct_after_${studentId}_${page}_${index}`;
+}
+
+function selfCorrectionHistoryKey(page, index) {
+  return `cvc_self_correction_history_${studentId}_${page}_${index}`;
+}
+
+function startKey() {
+  return `cvc_started_at_${studentId}`;
+}
+
+function getJSON(key, fallback) {
+  try {
+    const item = localStorage.getItem(key);
+    return item ? JSON.parse(item) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function setJSON(key, value) {
+  localStorage.setItem(key, JSON.stringify(value));
+}
+
+function buildVowelBanks() {
+  const top = document.getElementById("topVowelBank");
+  const bottom = document.getElementById("bottomVowelBank");
+
+  const bankHTML = `
+    <div class="vowel-bank-title">Vowel Bank</div>
+    ${vowels.map(v => `<div class="vowel-stack" data-vowel="${v}">${v}<span>∞</span></div>`).join("")}
+  `;
+
+  top.innerHTML = bankHTML;
+  bottom.innerHTML = bankHTML;
+
+  setupVowels();
+}
+
+function startGame() {
+  const input = document.getElementById("studentId");
+  const idMessage = document.getElementById("idMessage");
+  const value = input.value.trim();
+
+  if (!/^\d{4}$/.test(value)) {
+    idMessage.textContent = "Please type a 4-digit student ID.";
+    return;
+  }
+
+  studentId = value;
+  submitted = false;
+
+  const oldStart = localStorage.getItem(startKey());
+  if (oldStart) {
+    startTime = new Date(oldStart);
+  } else {
+    startTime = new Date();
+    localStorage.setItem(startKey(), startTime.toISOString());
+  }
+
+  document.getElementById("studentPanel").classList.add("hidden");
+  document.getElementById("gamePanel").classList.remove("hidden");
+
+  buildVowelBanks();
+  loadPage();
+}
+
+function loadPage() {
+  const activity = document.getElementById("activity");
+  const pageTitle = document.getElementById("pageTitle");
+  const message = document.getElementById("message");
+
+  activity.innerHTML = "";
+  message.textContent = "";
+  pageTitle.textContent = "Page " + (currentPage + 1) + " of " + pages.length;
+
+  document.querySelectorAll(".page-tab").forEach(btn => {
+    btn.classList.toggle("active", Number(btn.dataset.page) === currentPage);
+  });
+
+  pages[currentPage].forEach((item, index) => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+      <div class="picture">${item.pic}</div>
+      <div class="word">
+        ${item.first}
+        <span class="drop"
+              data-page="${currentPage}"
+              data-index="${index}"
+              data-word="${item.word}"
+              data-answer="${item.vowel}"
+              data-current=""></span>
+        ${item.last}
+      </div>
+      <div class="tracking-line" id="track_${currentPage}_${index}">
+        <span>Attempts: 0</span>
+        <span>Self-corrections: 0</span>
+      </div>
+    `;
+
+    activity.appendChild(card);
+  });
+
+  setupDrops();
+  restorePageAnswers();
+}
+
+function selectVowel(tile) {
+  draggedVowel = tile.dataset.vowel;
+
+  document.querySelectorAll(".vowel-stack").forEach(v => {
+    v.classList.remove("selected");
+  });
+
+  document.querySelectorAll(`.vowel-stack[data-vowel="${draggedVowel}"]`).forEach(v => {
+    v.classList.add("selected");
+  });
+
+  document.getElementById("message").textContent = "Now tap a blank box.";
+}
+
+let dragGhost = null;
+let isPointerDragging = false;
+
+function createDragGhost(vowel, x, y) {
+  removeDragGhost();
+
+  dragGhost = document.createElement("div");
+  dragGhost.className = "drag-ghost";
+  dragGhost.textContent = vowel;
+  document.body.appendChild(dragGhost);
+  moveDragGhost(x, y);
+}
+
+function moveDragGhost(x, y) {
+  if (!dragGhost) return;
+  dragGhost.style.left = (x - 35) + "px";
+  dragGhost.style.top = (y - 31) + "px";
+}
+
+function removeDragGhost() {
+  if (dragGhost) {
+    dragGhost.remove();
+    dragGhost = null;
+  }
+
+  document.querySelectorAll(".drop").forEach(drop => {
+    drop.classList.remove("drag-over");
+  });
+}
+
+function getDropUnderPoint(x, y) {
+  const element = document.elementFromPoint(x, y);
+  if (!element) return null;
+  return element.closest(".drop");
+}
+
+function selectVowel(tile) {
+  draggedVowel = tile.dataset.vowel;
+
+  document.querySelectorAll(".vowel-stack").forEach(v => {
+    v.classList.remove("selected");
+  });
+
+  document.querySelectorAll(`.vowel-stack[data-vowel="${draggedVowel}"]`).forEach(v => {
+    v.classList.add("selected");
+  });
+
+  document.getElementById("message").textContent = "Now tap a blank box.";
+}
+
+function startPointerDrag(tile, event) {
+  draggedVowel = tile.dataset.vowel;
+  isPointerDragging = true;
+
+  selectVowel(tile);
+  createDragGhost(draggedVowel, event.clientX, event.clientY);
+
+  if (tile.setPointerCapture) {
+    try {
+      tile.setPointerCapture(event.pointerId);
+    } catch (e) {}
+  }
+}
+
+function movePointerDrag(event) {
+  if (!isPointerDragging) return;
+
+  moveDragGhost(event.clientX, event.clientY);
+
+  document.querySelectorAll(".drop").forEach(drop => {
+    drop.classList.remove("drag-over");
+  });
+
+  const drop = getDropUnderPoint(event.clientX, event.clientY);
+  if (drop) {
+    drop.classList.add("drag-over");
+  }
+}
+
+function endPointerDrag(event) {
+  if (!isPointerDragging) return;
+
+  const drop = getDropUnderPoint(event.clientX, event.clientY);
+
+  if (drop && draggedVowel) {
+    placeVowel(drop);
+  }
+
+  isPointerDragging = false;
+  removeDragGhost();
+}
+
+function setupVowels() {
+  document.querySelectorAll(".vowel-stack").forEach(vowel => {
+    vowel.addEventListener("click", function () {
+      selectVowel(this);
+    });
+
+    vowel.addEventListener("pointerdown", function (event) {
+      event.preventDefault();
+      startPointerDrag(this, event);
+    });
+
+    vowel.addEventListener("pointermove", function (event) {
+      event.preventDefault();
+      movePointerDrag(event);
+    });
+
+    vowel.addEventListener("pointerup", function (event) {
+      event.preventDefault();
+      endPointerDrag(event);
+    });
+
+    vowel.addEventListener("pointercancel", function () {
+      isPointerDragging = false;
+      removeDragGhost();
+    });
+  });
+}
+
+
+function setupDrops() {
+  document.querySelectorAll(".drop").forEach(drop => {
+    drop.addEventListener("click", function () {
+      if (draggedVowel) placeVowel(this);
+    });
+  });
+}
+
+
+function placeVowel(drop) {
+  const page = drop.dataset.page;
+  const index = drop.dataset.index;
+  const previousAnswer = localStorage.getItem(answerKey(page, index)) || "";
+  const hasBeenChecked = localStorage.getItem(checkedKey(page, index)) === "yes";
+
+  if (previousAnswer && previousAnswer !== draggedVowel && !hasBeenChecked) {
+    const history = getJSON(selfCorrectionHistoryKey(page, index), []);
+    history.push({
+      self_correction_index: history.length + 1,
+      from: previousAnswer,
+      to: draggedVowel,
+      time: new Date().toISOString()
+    });
+    setJSON(selfCorrectionHistoryKey(page, index), history);
+  }
+
+  drop.innerHTML = `<span class="placed-vowel">${draggedVowel}</span>`;
+  drop.dataset.current = draggedVowel;
+  drop.classList.add("filled");
+  drop.classList.remove("correct", "wrong");
+
+  localStorage.setItem(answerKey(page, index), draggedVowel);
+
+  document.querySelectorAll(".vowel-stack").forEach(v => {
+    v.classList.remove("selected");
+  });
+
+  updateTrackingDisplay(Number(page), Number(index));
+}
+
+function getAnswer(page, index) {
+  return localStorage.getItem(answerKey(page, index)) || "";
+}
+
+function restorePageAnswers() {
+  document.querySelectorAll(".drop").forEach(drop => {
+    const saved = getAnswer(drop.dataset.page, drop.dataset.index);
+    if (saved) {
+      drop.dataset.current = saved;
+      drop.innerHTML = `<span class="placed-vowel">${saved}</span>`;
+      drop.classList.add("filled");
+    }
+    updateTrackingDisplay(Number(drop.dataset.page), Number(drop.dataset.index));
+  });
+}
+
+function updateTrackingDisplay(page, index) {
+  const tracking = document.getElementById(`track_${page}_${index}`);
+  if (!tracking) return;
+
+  const attemptHistory = getJSON(attemptHistoryKey(page, index), []);
+  const selfCorrectionHistory = getJSON(selfCorrectionHistoryKey(page, index), []);
+
+  tracking.innerHTML = `
+    <span>Attempts: ${attemptHistory.length}</span>
+    <span>Self-corrections: ${selfCorrectionHistory.length}</span>
+  `;
+}
+
+function checkCurrentPage() {
+  const drops = document.querySelectorAll(".drop");
+
+  drops.forEach(drop => {
+    const page = Number(drop.dataset.page);
+    const index = Number(drop.dataset.index);
+    const answer = drop.dataset.current || getAnswer(page, index);
+    const correctVowel = drop.dataset.answer;
+    const isCorrect = answer === correctVowel;
+
+    const alreadyCorrect = localStorage.getItem(correctAfterKey(page, index));
+    if (answer && !alreadyCorrect) {
+      const history = getJSON(attemptHistoryKey(page, index), []);
+      const attemptIndex = history.length + 1;
+
+      history.push({
+        attempt_index: attemptIndex,
+        answer: answer,
+        correct: isCorrect,
+        time: new Date().toISOString()
+      });
+      setJSON(attemptHistoryKey(page, index), history);
+
+      localStorage.setItem(checkedKey(page, index), "yes");
+
+      if (!localStorage.getItem(firstCheckedKey(page, index))) {
+        localStorage.setItem(firstCheckedKey(page, index), answer);
+      }
+
+      if (isCorrect) {
+        localStorage.setItem(correctAfterKey(page, index), String(attemptIndex));
+      }
+    }
+
+    if (isCorrect) {
+      drop.classList.add("correct");
+      drop.classList.remove("wrong");
+    } else {
+      drop.classList.add("wrong");
+      drop.classList.remove("correct");
+    }
+
+    updateTrackingDisplay(page, index);
+  });
+
+  document.getElementById("message").textContent =
+    "Checked. Green means correct. Red means try again.";
+}
+
+function getAllResults() {
+  const results = [];
+  let correct = 0;
+  let total = 0;
+
+  pages.forEach((page, pageIndex) => {
+    page.forEach((item, wordIndex) => {
+      const studentAnswer = getAnswer(pageIndex, wordIndex);
+      const isCorrect = studentAnswer === item.vowel;
+      const attemptHistory = getJSON(attemptHistoryKey(pageIndex, wordIndex), []);
+      const selfCorrectionHistory = getJSON(selfCorrectionHistoryKey(pageIndex, wordIndex), []);
+      const correctAfter = localStorage.getItem(correctAfterKey(pageIndex, wordIndex)) || "";
+      const firstChecked = localStorage.getItem(firstCheckedKey(pageIndex, wordIndex)) || "";
+
+      if (isCorrect) correct++;
+      total++;
+
+      results.push({
+        page: pageIndex + 1,
+        item_index: wordIndex + 1,
+        word: item.word,
+        expected_vowel: item.vowel,
+        final_student_vowel: studentAnswer,
+        first_checked_answer: firstChecked,
+        attempt_count: attemptHistory.length,
+        attempt_index: attemptHistory.map(a => a.attempt_index).join("|"),
+        attempt_history: attemptHistory,
+        correct_after_attempt: correctAfter,
+        self_correction_count: selfCorrectionHistory.length,
+        self_correction_index: selfCorrectionHistory.map(s => s.self_correction_index).join("|"),
+        self_correction_history: selfCorrectionHistory,
+        correct: isCorrect
+      });
+    });
+  });
+
+  const submittedAt = new Date();
+  const storedStart = localStorage.getItem(startKey());
+  const actualStart = storedStart ? new Date(storedStart) : startTime || submittedAt;
+  const secondsTaken = Math.max(0, Math.round((submittedAt - actualStart) / 1000));
+
+  return {
+    student_id: studentId,
+    score: correct,
+    total: total,
+    percent: Math.round((correct / total) * 100),
+    seconds_taken: secondsTaken,
+    started_at: actualStart.toISOString(),
+    submitted_at: submittedAt.toISOString(),
+    results: results
+  };
+}
+
+function nextPage() {
+  if (currentPage < pages.length - 1) {
+    currentPage++;
+    loadPage();
+  }
+}
+
+function prevPage() {
+  if (currentPage > 0) {
+    currentPage--;
+    loadPage();
+  }
+}
+
+function goToPage(pageNumber) {
+  currentPage = pageNumber;
+  loadPage();
+}
+
+function setFormValue(form, name, value) {
+  const field = form.querySelector(`[name="${name}"]`);
+  if (field) {
+    field.value = value ?? "";
+  }
+}
+
+function buildSubmissionPayload(data, submissionType, overrideUsed) {
+  let questionsAttempted = 0;
+  let firstTryCorrect = 0;
+  let totalAttempts = 0;
+  let totalSelfCorrections = 0;
+
+  data.results.forEach(item => {
+    if (item.final_student_vowel !== "") questionsAttempted++;
+    if (item.correct && Number(item.correct_after_attempt) === 1) firstTryCorrect++;
+    totalAttempts += Number(item.attempt_count || 0);
+    totalSelfCorrections += Number(item.self_correction_count || 0);
+  });
+
+  const unattemptedCount = data.total - questionsAttempted;
+
+  const payload = {
+    "form-name": "cvc-assessment",
+    student_id: data.student_id,
+    score: data.score,
+    total: data.total,
+    percent: data.percent,
+    seconds_taken: data.seconds_taken,
+    started_at: data.started_at,
+    submitted_at: data.submitted_at,
+    questions_attempted: questionsAttempted,
+    first_try_correct: firstTryCorrect,
+    total_attempts: totalAttempts,
+    total_self_corrections: totalSelfCorrections,
+    submission_type: submissionType,
+    override_used: overrideUsed ? "yes" : "no",
+    unattempted_count: unattemptedCount,
+    results_json: JSON.stringify(data.results)
+  };
+
+  data.results.forEach(item => {
+    const key = item.word.toLowerCase();
+    payload[key + "_final_answer"] = item.final_student_vowel || "";
+    payload[key + "_first_checked_answer"] = item.first_checked_answer || "";
+    payload[key + "_attempt_count"] = item.attempt_count || 0;
+    payload[key + "_attempt_index"] = item.attempt_index || "";
+    payload[key + "_attempt_history"] = JSON.stringify(item.attempt_history || []);
+    payload[key + "_correct_after_attempt"] = item.correct_after_attempt || "";
+    payload[key + "_self_correction_count"] = item.self_correction_count || 0;
+    payload[key + "_self_correction_index"] = item.self_correction_index || "";
+    payload[key + "_self_correction_history"] = JSON.stringify(item.self_correction_history || []);
+    payload[key + "_correct"] = item.correct ? "yes" : "no";
+  });
+
+  return payload;
+}
+
+
+function fillHiddenNetlifyForm(payload) {
+  const form = document.getElementById("netlifyForm");
+  Object.keys(payload).forEach(key => {
+    setFormValue(form, key, payload[key]);
+  });
+  return form;
+}
+
+function countAnsweredQuestions(data) {
+  return data.results.filter(item => item.final_student_vowel !== "").length;
+}
+
+async function submitAssessment() {
+  if (submitted) return;
+
+  const data = getAllResults();
+  const answered = countAnsweredQuestions(data);
+  const total = data.total;
+
+  let submissionType = "complete";
+  let overrideUsed = false;
+
+  if (answered < total) {
+    const code = prompt(
+      "This assessment is not finished. Teacher override code is required to submit. Enter code:"
+    );
+
+    if (code !== "259") {
+      document.getElementById("message").textContent =
+        "Submit cancelled. Finish all questions or ask the teacher.";
+      return;
+    }
+
+    submissionType = "partial";
+    overrideUsed = true;
+  }
+
+  const payload = buildSubmissionPayload(data, submissionType, overrideUsed);
+  const form = fillHiddenNetlifyForm(payload);
+
+  document.getElementById("message").textContent = "Submitting assessment...";
+
+  try {
+    const netlifyData = new FormData(form);
+
+    const response = await fetch("/", {
+      method: "POST",
+      body: netlifyData
+    });
+
+    if (!response.ok) {
+      throw new Error("Netlify form submission failed.");
+    }
+
+    submitted = true;
+    document.getElementById("message").textContent =
+      "Assessment submitted. Please press Reset for New Student.";
+
+  } catch (error) {
+    console.error("Submission error:", error);
+
+    try {
+      const encoded = new URLSearchParams(new FormData(form)).toString();
+
+      const fallbackResponse = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: encoded
+      });
+
+      if (!fallbackResponse.ok) {
+        throw new Error("Fallback Netlify submission failed.");
+      }
+
+      submitted = true;
+      document.getElementById("message").textContent =
+        "Assessment submitted. Please press Reset for New Student.";
+
+    } catch (fallbackError) {
+      console.error("Fallback submission error:", fallbackError);
+      document.getElementById("message").textContent =
+        "Submission error. Try again after the site is deployed on Netlify.";
+    }
+  }
+}
+
+
+function resetForNewStudent() {
+  if (!confirm("Reset this activity for the next student?")) return;
+
+  const keysToRemove = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (
+      key &&
+      (
+        key.startsWith("cvc_answer_") ||
+        key.startsWith("cvc_checked_") ||
+        key.startsWith("cvc_attempt_history_") ||
+        key.startsWith("cvc_first_checked_") ||
+        key.startsWith("cvc_correct_after_") ||
+        key.startsWith("cvc_self_correction_history_") ||
+        key.startsWith("cvc_started_at_")
+      )
+    ) {
+      keysToRemove.push(key);
+    }
+  }
+
+  keysToRemove.forEach(key => localStorage.removeItem(key));
+
+  currentPage = 0;
+  draggedVowel = "";
+  studentId = "";
+  submitted = false;
+  startTime = null;
+
+  document.getElementById("studentId").value = "";
+  document.getElementById("idMessage").textContent = "";
+  document.getElementById("message").textContent = "";
+  document.getElementById("gamePanel").classList.add("hidden");
+  document.getElementById("studentPanel").classList.remove("hidden");
+}
+
+document.getElementById("startBtn").addEventListener("click", startGame);
+document.getElementById("checkBtn").addEventListener("click", checkCurrentPage);
+document.getElementById("nextBtn").addEventListener("click", nextPage);
+document.getElementById("backBtn").addEventListener("click", prevPage);
+document.getElementById("submitBtn").addEventListener("click", submitAssessment);
+document.getElementById("resetBtn").addEventListener("click", resetForNewStudent);
+
+document.querySelectorAll(".page-tab").forEach(btn => {
+  btn.addEventListener("click", function () {
+    goToPage(Number(this.dataset.page));
+  });
+});
+</script>
+
+</body>
+</html>
